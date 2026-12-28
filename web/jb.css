@@ -1,0 +1,336 @@
+/* ============================================================================
+   /jb · iPhone setup page (opened on the phone: one column, 48px touch targets).
+   Colour, type, radius and motion come from /tokens.css (see DESIGN_SYSTEM.md).
+   The old variable names stay as aliases of the tokens so existing rules keep working.
+   ============================================================================ */
+:root {
+  --bg: var(--sq-bg);
+  --bg-2: var(--sq-bg-2);
+  --bg-3: var(--sq-surface-1);
+  --surface: var(--sq-surface-1);
+  --surface-2: var(--sq-surface-2);
+  --surface-3: var(--sq-surface-3);
+  --text: var(--sq-text);
+  --text-2: var(--sq-text-2);
+  --text-3: var(--sq-text-3);
+  --violet: var(--sq-accent);
+  --violet-soft: var(--sq-accent-text);
+  --indigo: var(--sq-text-2);
+  --blue: var(--sq-text-2);
+  --sky: var(--sq-info);
+  --green: var(--sq-ok);
+  --amber: var(--sq-warn);
+  --red: var(--sq-danger);
+  --violet-tint: var(--sq-accent-tint);
+  --green-tint: var(--sq-ok-tint);
+  --amber-tint: var(--sq-warn-tint);
+  --red-tint: var(--sq-danger-tint);
+  --line: var(--sq-line);
+  --line-strong: var(--sq-line-2);
+  --grad-brand: var(--sq-accent);
+  --grad-text: linear-gradient(100deg, #fff 0%, #ecffa6 55%, var(--sq-accent) 100%);
+  --shadow-card: var(--sq-shadow-card);
+  --shadow-primary: var(--sq-shadow-accent);
+  --focus: var(--sq-focus);
+  --ease: var(--sq-ease);
+  --r-ctl: var(--sq-r-md);
+  --r-card: var(--sq-r-lg);
+  --r-pill: var(--sq-r-pill);
+  --font: var(--sq-font);
+  --mono: var(--sq-mono);
+  --t: var(--sq-t-hover) var(--sq-ease);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--surface-3) transparent; scrollbar-width: thin; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 999px; border: 3px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--sq-text-4); }
+
+::selection { background: var(--sq-accent-tint-2); color: var(--text); }
+:focus { outline: none; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+img, svg, video { display: block; max-width: 100%; }
+code, kbd, samp { font-family: var(--mono); font-size: 0.92em; }
+
+/* ============================ layout ============================ */
+.jb-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(8px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* header */
+.jb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+}
+.jb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-radius: var(--sq-r-sm);
+  color: var(--text-2);
+  font-size: 14px;
+}
+.jb-brand img { width: 32px; height: 32px; border-radius: var(--sq-r-sm); }
+.jb-brand strong { color: var(--text); font-weight: 600; }
+.jb-pill-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--t);
+}
+.jb-pill-link::after { content: ""; position: absolute; inset: -6px 0; }
+
+/* cards: one hairline, no boxes inside boxes */
+.jb-hero, .jb-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 20px 16px;
+  box-shadow: var(--shadow-card);
+}
+.jb-hero { border-radius: var(--sq-r-xl); padding: 24px 16px 20px; }
+
+/* pills: tinted, borderless */
+.jb-badge, .jb-tag, .jb-tag-purple {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 22px;
+  vertical-align: top;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jb-tag-green { color: var(--green); background: var(--green-tint); }
+.jb-tag-blue { color: var(--sky); background: var(--sq-info-tint); }
+
+/* type */
+h1 {
+  margin: 14px 0 8px;
+  font: 650 28px/1.15 var(--sq-font-display);
+  letter-spacing: var(--sq-track-display);
+}
+h2 {
+  margin: 12px 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: var(--sq-track-title);
+}
+.jb-lead, .jb-muted {
+  margin: 0 0 16px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+.jb-muted strong { color: var(--text); font-weight: 600; }
+.jb-muted code, .jb-steps code {
+  padding: 1px 5px;
+  border-radius: var(--sq-r-xs);
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+/* jailbreak chooser: two selectable cards, radio mark top right */
+.jb-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.jb-switch {
+  position: relative;
+  min-height: 68px;
+  padding: 12px 34px 12px 14px;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  color: var(--text-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  transition: background-color var(--t), border-color var(--t), transform var(--sq-t-press) var(--ease);
+}
+.jb-switch::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sq-line-3);
+}
+.jb-switch strong { font-size: 15px; font-weight: 600; color: var(--text); }
+.jb-switch span { font-size: 12px; line-height: 1.35; color: var(--text-2); }
+.jb-switch:active { transform: scale(0.98); }
+.jb-switch.active {
+  border-color: var(--sq-accent-line);
+  background-image: linear-gradient(var(--violet-tint), var(--violet-tint));
+  color: var(--text);
+}
+.jb-switch.active::after { border: 5px solid var(--sq-accent); }
+
+/* buttons: 48px touch targets, one lime primary (the hero's), the rest neutral */
+.jb-action-stack { display: flex; flex-direction: column; gap: 8px; }
+.jb-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jb-action-row > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.jb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--sq-h-touch);
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--r-ctl);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  text-align: center;
+  transition: background-color var(--t), border-color var(--t), transform var(--sq-t-press) var(--ease);
+}
+.jb-btn:active { transform: scale(0.98); }
+.jb-btn svg { flex: 0 0 auto; }
+.jb-btn-primary { color: var(--sq-accent-ink); background: var(--grad-brand); box-shadow: var(--shadow-primary); }
+.jb-btn-green, .jb-btn-ghost, .jb-card .jb-btn-primary {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+.jb-card .jb-btn-primary { background: var(--surface-3); box-shadow: none; }
+/* after the button shadows, so the focus ring is never overridden */
+.jb-btn:focus-visible { box-shadow: var(--focus); }
+
+@media (hover: hover) {
+  .jb-pill-link:hover { background: var(--surface-3); }
+  .jb-switch:hover { border-color: var(--line-strong); }
+  .jb-switch.active:hover { border-color: var(--sq-accent-line); }
+  .jb-btn-primary:hover { background: var(--sq-accent-hover); }
+  .jb-btn-green:hover, .jb-btn-ghost:hover, .jb-card .jb-btn-primary:hover {
+    background: var(--surface-3);
+    border-color: var(--sq-line-3);
+  }
+}
+.jb-btn-primary:active { background: var(--sq-accent-press); }
+.jb-card .jb-btn-primary:active, .jb-btn-green:active, .jb-btn-ghost:active { background: var(--surface-3); }
+
+/* repo url: mono code block, one tap selects it all */
+.jb-repo-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-ctl);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.jb-repo-box code {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  word-break: break-all;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.jb-notice {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--green);
+  animation: jb-in var(--sq-t-enter) var(--ease);
+}
+@keyframes jb-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* steps: numbered markers, calm copy */
+.jb-steps {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: jb-step;
+  color: var(--text-2);
+  font-size: 15px;
+}
+.jb-steps li {
+  position: relative;
+  min-height: 24px;
+  margin-bottom: 12px;
+  padding-left: 36px;
+  counter-increment: jb-step;
+}
+.jb-steps li::before {
+  content: counter(jb-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.jb-steps li:last-child { margin-bottom: 0; }
+.jb-muted + .jb-steps { margin-top: 0; }
+.jb-steps strong { color: var(--text); font-weight: 600; }
+
+.jb-hint {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text-3);
+}
+.jb-hint strong { color: var(--text-2); font-weight: 600; }
+
+@media (min-width: 640px) {
+  .jb-shell { padding-top: 24px; gap: 20px; }
+  .jb-hero, .jb-card { padding: 28px 24px; }
+  h1 { font-size: 32px; }
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Get Squiddy — Instant Web Checkout</title>
+  <meta name="description" content="Buy Squiddy directly on the web with Card, Apple Pay, or Crypto — no Telegram account required. Connect Telegram anytime for AI Copilot &amp; Mini App.">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" type="image/png" href="/squiddy-icon-192.png">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/buy.css?v=20261224">
+</head>
+<body>
+  <header class="buy-nav">
+    <a class="buy-brand" href="/">
+      <span class="buy-brand-dot" aria-hidden="true"></span>
+      <span>Squiddy</span>
+    </a>
+    <nav class="buy-nav-links" aria-label="Checkout navigation">
+      <a href="/renew">Renew / Upgrade</a>
+      <a href="/dashboard">Studio</a>
+      <a href="https://t.me/sctweaksbot" target="_blank" rel="noopener noreferrer">@sctweaksbot ↗</a>
+    </nav>
+  </header>
+
+  <main class="buy-shell">
+    <!-- Checkout Configurator View -->
+    <section id="buy-config-view" class="buy-grid">
+      <div class="buy-card">
+        <p class="buy-kicker">Direct Web Checkout · No Telegram Required</p>
+        <h1 class="buy-title">Get Squiddy in 30 seconds</h1>
+        <p class="buy-sub">Pay with Card, Apple Pay, or Crypto and receive your license key right here immediately. You can optionally link Telegram after checkout for AI Copilot alerts &amp; the Mini App.</p>
+
+        <div class="buy-section">
+          <label class="buy-label">Billing Plan</label>
+          <div id="buy-billing-tabs" class="buy-seg" role="group" aria-label="Select billing plan">
+            <button type="button" class="buy-seg-btn" data-mode="trial">$19 · 24h Trial</button>
+            <button type="button" class="buy-seg-btn" data-mode="monthly">Monthly</button>
+            <button type="button" class="buy-seg-btn" data-mode="quarterly">3 Months · −20%</button>
+            <button type="button" class="buy-seg-btn is-active" data-mode="lifetime">Lifetime</button>
+          </div>
+        </div>
+
+        <div id="buy-devices-section" class="buy-section">
+          <div class="buy-row-between">
+            <label class="buy-label" for="buy-devices-range">Physical iPhones</label>
+            <span id="buy-devices-badge" class="buy-pill">1 iPhone</span>
+          </div>
+          <input id="buy-devices-range" class="buy-range" type="range" min="1" max="10" step="1" value="1">
+          <div class="buy-range-ticks" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+          </div>
+          <p id="buy-vip-hint" class="buy-vip-hint" hidden>🏆 2+ Lifetime iPhones unlock free lifetime access to our Private 7-Figure Agency Chat (claim anytime via Telegram).</p>
+        </div>
+
+        <div id="buy-pro-section" class="buy-section buy-pro-box">
+          <div class="buy-row-between">
+            <div>
+              <div class="buy-pro-title">
+                <span class="buy-pro-tag">PRO</span>
+                <span>Add Squiddy Pro</span>
+              </div>
+              <p class="buy-muted">PC Studio (up to 60 FPS), Multi-Wall, Routines &amp; MCP, Cloud Container Transfer, Content Drive &amp; VA Team.</p>
+            </div>
+            <label class="buy-switch" aria-label="Include Squiddy Pro">
+              <input id="buy-pro-toggle" type="checkbox">
+              <span class="buy-switch-track"></span>
+            </label>
+          </div>
+          <div id="buy-pro-count-row" class="buy-pro-count-row" hidden>
+            <span class="buy-muted">Pro seats:</span>
+            <div class="buy-stepper">
+              <button id="buy-pro-dec" type="button" class="buy-step-btn" aria-label="Decrease Pro seats">−</button>
+              <span id="buy-pro-count-val" class="buy-step-val">1 of 1</span>
+              <button id="buy-pro-inc" type="button" class="buy-step-btn" aria-label="Increase Pro seats">+</button>
+            </div>
+            <span id="buy-pro-unit-note" class="buy-muted"></span>
+          </div>
+        </div>
+
+        <div class="buy-section">
+          <label class="buy-label" for="buy-email-input">Email address (for receipt &amp; key recovery)</label>
+          <input id="buy-email-input" class="buy-input" type="email" autocomplete="email" placeholder="you@agency.com" required>
+        </div>
+
+        <div id="buy-promo-section" class="buy-section">
+          <label class="buy-label" for="buy-promo-input">Discount Code (optional)</label>
+          <div class="buy-promo-row">
+            <input id="buy-promo-input" class="buy-input" type="text" autocomplete="off" placeholder="Enter promo code">
+            <button id="buy-promo-apply" type="button" class="buy-btn buy-btn-ghost">Apply</button>
+            <button id="buy-promo-clear" type="button" class="buy-btn buy-btn-ghost" hidden>Clear</button>
+          </div>
+          <button id="buy-xmas-chip" type="button" class="buy-xmas-chip" hidden>
+            <span class="buy-xmas-badge">40% OFF</span>
+            <span>Christmas Sale through Dec 31 · Click to apply <b>CHRISTMAS</b></span>
+          </button>
+          <p id="buy-promo-status" class="buy-muted"></p>
+        </div>
+      </div>
+
+      <aside class="buy-card buy-summary">
+        <p class="buy-kicker">Order Summary</p>
+        <h2 id="buy-sum-plan" class="buy-sum-title">1 iPhone · Lifetime</h2>
+        <div class="buy-sum-lines">
+          <div class="buy-sum-line">
+            <span id="buy-sum-base-label">Base License</span>
+            <span id="buy-sum-base-price">$199</span>
+          </div>
+          <div id="buy-sum-pro-line" class="buy-sum-line" hidden>
+            <span id="buy-sum-pro-label">Squiddy Pro</span>
+            <span id="buy-sum-pro-price">$15</span>
+          </div>
+          <div id="buy-sum-disc-line" class="buy-sum-line is-discount" hidden>
+            <span id="buy-sum-disc-label">Discount</span>
+            <span id="buy-sum-disc-price">−$0</span>
+          </div>
+        </div>
+        <div class="buy-sum-total">
+          <span>Total due today</span>
+          <strong id="buy-sum-total-val">$199</strong>
+        </div>
+        <p id="buy-sum-terms" class="buy-muted buy-terms"></p>
+
+        <div class="buy-pay-actions">
+          <button id="buy-pay-card" type="button" class="buy-btn buy-btn-primary">Pay with Card / Apple Pay →</button>
+          <button id="buy-pay-crypto" type="button" class="buy-btn buy-btn-secondary">Pay with Crypto (USDT / BTC / ETH)</button>
+        </div>
+        <p id="buy-error" class="buy-error" role="alert" hidden></p>
+
+        <div class="buy-foot-note">
+          <span>No Telegram needed to buy or use Squiddy.</span>
+          <a href="https://t.me/sctweaksbot" target="_blank" rel="noopener noreferrer">Prefer Telegram checkout? Open @sctweaksbot ↗</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Post-Payment Fulfillment & Optional Telegram Linking View -->
+    <section id="buy-success-view" class="buy-success-wrap" hidden>
+      <div class="buy-card buy-success-card">
+        <div id="buy-status-badge" class="buy-status-pill">Verifying payment…</div>
+        <h1 id="buy-success-title" class="buy-title">Confirming your Squiddy order…</h1>
+        <p id="buy-success-sub" class="buy-sub">Hold tight — your license key(s) appear right here the moment payment clears.</p>
+
+        <div id="buy-keys-wrap" class="buy-keys-wrap" hidden>
+          <div class="buy-row-between">
+            <span class="buy-label">Your Squiddy License Key(s)</span>
+            <button id="buy-copy-all" type="button" class="buy-btn buy-btn-ghost buy-btn-xs">Copy All</button>
+          </div>
+          <div id="buy-keys-list" class="buy-keys-list"></div>
+          <div class="buy-next-actions">
+            <button id="buy-open-studio" type="button" class="buy-btn buy-btn-primary">Open Squiddy Studio →</button>
+            <a class="buy-btn buy-btn-ghost" href="/jb">Install on iPhone (Guide)</a>
+          </div>
+        </div>
+
+        <!-- Optional 1-Tap Telegram Link Card -->
+        <div id="buy-tg-card" class="buy-tg-card" hidden>
+          <div class="buy-tg-head">
+            <div>
+              <span class="buy-pro-tag">OPTIONAL · RECOMMENDED</span>
+              <h2 class="buy-tg-title">Connect Telegram in 1 tap</h2>
+            </div>
+            <span id="buy-tg-state-pill" class="buy-pill">Not linked</span>
+          </div>
+          <p class="buy-muted">Link your new Squiddy license to <strong>@sctweaksbot</strong> so you get Away-from-PC AI Copilot approvals, the Telegram Mini App, expiry reminders, and 1-tap billing.</p>
+
+          <div id="buy-tg-actions" class="buy-tg-actions">
+            <a id="buy-tg-link-btn" class="buy-btn buy-btn-primary" href="https://t.me/sctweaksbot" target="_blank" rel="noopener noreferrer">Connect Telegram (@sctweaksbot) ↗</a>
+            <button id="buy-tg-skip-btn" type="button" class="buy-btn buy-btn-ghost">Continue without Telegram</button>
+          </div>
+
+          <div id="buy-tg-skip-notice" class="buy-notice" hidden>
+            <strong>Continuing without Telegram — here is what to know:</strong>
+            <p>Your Squiddy iOS app, Web Studio, Multi-Phone Wall &amp; Squiddy AI all work normally without Telegram. However, Telegram-powered features — including <strong>Telegram AI Copilot</strong> (remote phone approvals &amp; 2FA prompts while away from your PC), the <strong>Squiddy Telegram Mini App</strong>, automatic renewal alerts, and <strong>VIP Mastermind</strong> invites — will not be active until you connect Telegram anytime from <strong>Studio → Account</strong>.</p>
+          </div>
+
+          <div id="buy-tg-linked-notice" class="buy-notice is-success" hidden>
+            <strong>✓ Telegram Connected!</strong>
+            <p id="buy-tg-linked-text">Your license(s), Telegram AI Copilot alerts &amp; Squiddy Mini App are now active.</p>
+          </div>
+        </div>
+
+        <div id="buy-cancelled-actions" class="buy-next-actions" hidden>
+          <button id="buy-retry-btn" type="button" class="buy-btn buy-btn-primary">Back to Checkout</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/buy.js?v=20261224" defer></script>
+</body>
+</html>

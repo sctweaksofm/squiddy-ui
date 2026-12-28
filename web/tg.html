@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>Squiddy Mini App</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/tg.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/tg.js" defer></script>
+</head>
+<body>
+  <div id="tg-toast" class="tg-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- LOADING SPLASH -->
+  <section id="tg-loading" class="tg-center-screen">
+    <div class="tg-brand-mark">
+      <img src="/squiddy-icon.png" alt="Squiddy" width="44" height="44" class="tg-logo-img">
+    </div>
+    <h1 class="tg-splash-title">Squiddy Studio</h1>
+    <p id="tg-loading-msg" class="tg-muted">Authenticating with Telegram…</p>
+    <div class="tg-spinner" aria-hidden="true"></div>
+  </section>
+
+  <!-- 1-STEP LICENSE LINK SCREEN (ONLY IF TELEGRAM CHAT NOT LINKED YET) -->
+  <section id="tg-auth" class="tg-center-screen" hidden>
+    <div class="tg-auth-card">
+      <div class="tg-brand-mark">
+        <img src="/squiddy-icon.png" alt="Squiddy" width="42" height="42" class="tg-logo-img">
+      </div>
+      <h1 id="tg-auth-greeting" class="tg-auth-title">Connect Squiddy</h1>
+      <p id="tg-auth-sub" class="tg-muted">Paste your Squiddy license key once to link this Telegram account. Every future open will sign in automatically.</p>
+      <form id="tg-auth-form" class="tg-auth-form">
+        <label class="tg-field-label" for="tg-key-input">Squiddy License Key</label>
+        <input id="tg-key-input" class="tg-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SBX-XXXX-XXXX-XXXX-XXXX" required>
+        <p id="tg-auth-err" class="tg-err-text" hidden></p>
+        <button id="tg-auth-submit" type="submit" class="tg-btn tg-btn-primary tg-btn-full">Link &amp; Open Studio</button>
+      </form>
+      <a href="/dashboard" target="_blank" rel="noopener noreferrer" class="tg-link-muted">Open Web Studio instead ↗</a>
+    </div>
+  </section>
+
+  <!-- MAIN MINI APP SHELL -->
+  <div id="tg-app" class="tg-shell" hidden>
+    <!-- TOP BAR -->
+    <header class="tg-header">
+      <button id="tg-phone-picker-btn" type="button" class="tg-phone-pill" aria-label="Switch iPhone">
+        <span id="tg-phone-dot" class="tg-dot"></span>
+        <span id="tg-phone-name" class="tg-phone-pill-name">iPhone</span>
+        <span class="tg-chev">▾</span>
+      </button>
+      <div class="tg-header-right">
+        <button id="tg-asks-badge" type="button" class="tg-pill tg-pill-warn" hidden>1 Input</button>
+        <button id="tg-credits-pill" type="button" class="tg-pill tg-pill-lime">⚡ 0 cr</button>
+        <button id="tg-refresh-btn" type="button" class="tg-icon-btn" aria-label="Refresh">↻</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEWPORT -->
+    <main class="tg-main">
+      <!-- TAB 1: LIVE IPHONE SCREEN -->
+      <section id="tg-pane-live" class="tg-pane is-active">
+        <div class="tg-live-meta">
+          <div class="tg-live-meta-left">
+            <span id="tg-active-slot-pill" class="tg-pill tg-pill-subtle">No container</span>
+            <span id="tg-shield-pill" class="tg-pill tg-pill-ok" hidden>🛡 Green</span>
+          </div>
+          <div class="tg-live-meta-right">
+            <span id="tg-stream-stat" class="tg-stat-txt">Connecting…</span>
+            <button id="tg-quality-btn" type="button" class="tg-pill tg-pill-subtle">Auto</button>
+          </div>
+        </div>
+
+        <div id="tg-stage-wrap" class="tg-stage-wrap">
+          <div id="tg-phone-frame" class="tg-phone-frame">
+            <canvas id="tg-canvas" class="tg-canvas"></canvas>
+            <div id="tg-tap-ripple" class="tg-tap-ripple" hidden></div>
+            <div id="tg-canvas-overlay" class="tg-canvas-overlay">
+              <span id="tg-canvas-overlay-text">Connecting to live iPhone…</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE QUICK TYPE BAR -->
+        <form id="tg-type-bar" class="tg-type-bar" hidden>
+          <input id="tg-type-input" class="tg-input tg-input-sm" type="text" placeholder="Type or paste text to iPhone…" maxlength="1000" autocomplete="off">
+          <button type="submit" class="tg-btn tg-btn-primary tg-btn-sm">Send</button>
+          <button id="tg-type-enter-btn" type="button" class="tg-btn tg-btn-ghost tg-btn-sm">↵</button>
+        </form>
+
+        <!-- 1-THUMB HARDWARE DOCK -->
+        <div class="tg-hw-dock">
+          <button id="tg-btn-back" type="button" class="tg-hw-btn">← Back</button>
+          <button id="tg-btn-home" type="button" class="tg-hw-btn">⌂ Home</button>
+          <button id="tg-btn-apps" type="button" class="tg-hw-btn">▢ Apps</button>
+          <button id="tg-btn-wake" type="button" class="tg-hw-btn">☀ Wake</button>
+          <button id="tg-btn-type" type="button" class="tg-hw-btn">⌨ Type</button>
+          <button id="tg-btn-lock" type="button" class="tg-hw-btn">🔒 Lock</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: CONTAINERS & PROXIES -->
+      <section id="tg-pane-containers" class="tg-pane tg-scroll-pane" hidden>
+        <div class="tg-pane-head">
+          <input id="tg-slot-search" class="tg-input tg-input-sm" type="search" placeholder="Search containers, @handles, proxies…">
+          <div class="tg-filter-row">
+            <button type="button" class="tg-chip is-active" data-slot-filter="all">All</button>
+            <button type="button" class="tg-chip" data-slot-filter="active">Active</button>
+            <button type="button" class="tg-chip" data-slot-filter="green">🛡 Green Shield</button>
+          </div>
+        </div>
+        <div id="tg-slot-list" class="tg-card-list"></div>
+      </section>
+
+      <!-- TAB 3: SQUIDDY AI & PENDING DECISIONS -->
+      <section id="tg-pane-ai" class="tg-pane tg-ai-pane" hidden>
+        <div class="tg-ai-topbar">
+          <div class="tg-seg" role="group" aria-label="AI Tier">
+            <button type="button" class="tg-seg-btn is-active" data-ai-mode="auto">Auto · 1–3</button>
+            <button type="button" class="tg-seg-btn" data-ai-mode="fast">Fast · 1</button>
+            <button type="button" class="tg-seg-btn" data-ai-mode="smart">Smart · 3</button>
+          </div>
+          <button id="tg-ai-clear-btn" type="button" class="tg-btn tg-btn-ghost tg-btn-xs">New</button>
+        </div>
+
+        <div id="tg-ai-asks" class="tg-ai-asks" hidden></div>
+
+        <div id="tg-ai-feed" class="tg-ai-feed" aria-live="polite"></div>
+
+        <div class="tg-ai-quick-row">
+          <button type="button" class="tg-chip" data-ai-prompt="Run 2 minute Instagram Reels warmup with 25% likes">🔥 Warmup 2m</button>
+          <button type="button" class="tg-chip" data-ai-prompt="Run a deep forensic fleet audit (0 phone taps) and tell me what to fix">📊 Fleet Audit</button>
+          <button type="button" class="tg-chip" data-ai-prompt="Check the live screen and tell me what container &amp; app is open">👁 Check Screen</button>
+        </div>
+
+        <div id="tg-ai-status-bar" class="tg-ai-status-bar" hidden>
+          <span id="tg-ai-status-txt">Thinking…</span>
+          <button id="tg-ai-stop-btn" type="button" class="tg-btn tg-btn-danger tg-btn-xs">Stop</button>
+        </div>
+
+        <form id="tg-ai-form" class="tg-ai-composer">
+          <textarea id="tg-ai-input" class="tg-textarea" rows="1" maxlength="3000" placeholder="Tell Squiddy AI what to do on this iPhone…"></textarea>
+          <button id="tg-ai-send-btn" type="submit" class="tg-btn tg-btn-primary tg-btn-sm">Send</button>
+        </form>
+      </section>
+
+      <!-- TAB 4: FLEET, AUTOMATIONS & COPILOT SETTINGS -->
+      <section id="tg-pane-hub" class="tg-pane tg-scroll-pane" hidden>
+        <div class="tg-section">
+          <div class="tg-section-head">
+            <h2>Connected iPhones</h2>
+            <span id="tg-fleet-count" class="tg-muted">0</span>
+          </div>
+          <div id="tg-fleet-list" class="tg-card-list"></div>
+        </div>
+
+        <div class="tg-section">
+          <div class="tg-section-head">
+            <h2>Saved Automations</h2>
+            <span id="tg-auto-count" class="tg-muted">0</span>
+          </div>
+          <div id="tg-auto-list" class="tg-card-list"></div>
+        </div>
+
+        <div class="tg-section">
+          <div class="tg-section-head">
+            <h2>Telegram Copilot Alerts</h2>
+            <span id="tg-copilot-pill" class="tg-pill tg-pill-ok">Active</span>
+          </div>
+          <div class="tg-card tg-settings-card">
+            <label class="tg-toggle-row">
+              <span>DM me when AI needs a decision or code</span>
+              <input id="tg-set-alerts" type="checkbox" checked>
+            </label>
+            <label class="tg-toggle-row">
+              <span>Notify me when background runs finish</span>
+              <input id="tg-set-done" type="checkbox" checked>
+            </label>
+          </div>
+        </div>
+
+        <div class="tg-section">
+          <div class="tg-section-head">
+            <h2>Squiddy AI Credits</h2>
+            <strong id="tg-hub-balance">0 cr</strong>
+          </div>
+          <div class="tg-card tg-settings-card">
+            <p class="tg-muted">500–700 cr/$ (~5× cheaper than a VA). Top up via Card / Apple Pay ($5+) or Crypto ($15+).</p>
+            <div class="tg-btn-row">
+              <button id="tg-topup-20-btn" type="button" class="tg-btn tg-btn-primary tg-btn-sm">Top Up $20 (11k cr)</button>
+              <button id="tg-topup-50-btn" type="button" class="tg-btn tg-btn-secondary tg-btn-sm">$50 (31k cr)</button>
+            </div>
+            <a href="/dashboard" target="_blank" rel="noopener noreferrer" class="tg-link-muted">Open Full Desktop Studio ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM TAB BAR -->
+    <nav class="tg-tabbar" aria-label="Main navigation">
+      <button type="button" class="tg-tab is-active" data-tab="live">
+        <span class="tg-tab-ico">📱</span>
+        <span class="tg-tab-lbl">Live</span>
+      </button>
+      <button type="button" class="tg-tab" data-tab="containers">
+        <span class="tg-tab-ico">🛡</span>
+        <span class="tg-tab-lbl">Containers</span>
+      </button>
+      <button type="button" class="tg-tab" data-tab="ai">
+        <span class="tg-tab-ico">🤖</span>
+        <span class="tg-tab-lbl">Squiddy AI</span>
+      </button>
+      <button type="button" class="tg-tab" data-tab="hub">
+        <span class="tg-tab-ico">⚡</span>
+        <span class="tg-tab-lbl">Hub</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- BOTTOM SHEET: PHONE PICKER -->
+  <div id="tg-sheet-backdrop" class="tg-sheet-backdrop" hidden>
+    <div class="tg-sheet" role="dialog" aria-modal="true" aria-label="Select iPhone">
+      <div class="tg-sheet-handle"></div>
+      <div class="tg-sheet-head">
+        <strong>Select iPhone</strong>
+        <button id="tg-sheet-close" type="button" class="tg-btn tg-btn-ghost tg-btn-xs">Close</button>
+      </div>
+      <div id="tg-sheet-phones" class="tg-card-list"></div>
+    </div>
+  </div>
+</body>
+</html>

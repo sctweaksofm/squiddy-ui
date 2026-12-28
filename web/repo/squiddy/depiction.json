@@ -1,0 +1,74 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#7C5CFF",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Overview",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "One iPhone. Infinite virtual iPhones.",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Native App Store isolation containers for **Instagram, Threads, TikTok, X, Facebook, Reddit & Private Browser**, each with its own virtual iPhone identity, Keychain, app data, proxy, and GPS."
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "screenshots": [
+            {
+              "url": "https://sctweaks.com/squiddy-app-screen.png",
+              "accessibilityText": "Squiddy app: active container and virtual iPhone overview"
+            }
+          ],
+          "itemCornerRadius": 18,
+          "itemSize": "{208, 450}"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Made for your setup",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "\u2022 **Native App Store Engine** \u2014 zero cloned icons on your Home Screen, ~1s atomic switching.\n\u2022 **Random or Custom Hardware IDs** matching your host iOS & screen class.\n\u2022 **Mobile, Residential & ISP Proxies (SOCKS5 / HTTP / HTTPS TLS)** with Auto-Geo GPS, Timezone, Carrier-Aware Green Shield & Require Proxy kill-switch.\n\u2022 **Optional Squiddy Pro** \u2014 60 FPS Remote Studio, Multi-Phone Wall, Content Drive, Cloud Transfer (up to 400 MB), VA Team & 21-tool Grok-Optimized AI MCP.\n\n**Rootless palera1n \u00b7 iOS 16.x.** Install the App Store apps you plan to use first. A Squiddy license is required."
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "License & support \u00b7 @sctweaksinfo",
+          "action": "https://t.me/sctweaksinfo",
+          "openExternal": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Installation guide",
+          "action": "https://sctweaks.com/repo/",
+          "openExternal": true
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "By",
+          "text": "SC Tweaks"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "What\u2019s new",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Squiddy 4.6 \u00b7 v4.6.0-17",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Squiddy 4.6 (4.6.0-17) \u2014 Deep Instagram & Threads Session Persistence Hardening:**\n\u2022 **Background/Wake Proxy & Cookie Stability:** Retries pinning the exact loopback proxy port after iOS `SO_DEFUNCT` wake so active sessions never stall, and keeps persistent cookies & credentials on downgraded background `NSURLSession` transfers.\n\u2022 **iOS 16 `.appex` Isolation Guard:** Prevents sandboxed Instagram/Threads Notification & Share extensions from running unhooked or leaking device IP/Keychain.\n\u2022 **Keychain & AppGroup Hardening:** Fixes sync-flag transitions (`@NO \u2194 @YES`), passcode-lock error preservation (`-25308`), cross-group enumeration, nested `SecKey` sync tags, Meta `group.com.metaplatforms.family` swap coverage, mobile-owned fresh AppGroup `Library/Preferences`, unified persistent hardware profiles, and crash-safe interrupted-swap recovery.\n\u2022 **Includes all 4.6.0-16 improvements:** Native Apple App Attest (`DCAppAttestService` ON / `DCDevice` OFF) for X & social apps + clean fresh-install icons.\n\nRefresh Sources in Sileo, update Squiddy to **4.6.0-17**, and respring once."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "squiddy-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Squiddy Pure Frontend UI Kit & Zero-Dependency Local Mock Preview Server (Landing, Web Studio, Proxy Shop, Billing, Repo Guides, Desktop Shell)",
+  "scripts": {
+    "preview": "node preview-server.mjs",
+    "start": "node preview-server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#050713">
+<title>Install Squiddy (Dopamine) · SC tweaks</title>
+<link rel="icon" href="/squiddy-icon.png"><link rel="stylesheet" href="/repo/setup.css">
+<script type="module" src="/download.js"></script>
+</head>
+<body data-default-jb="dopamine">
+<a class="skip-link" href="#install">Skip to installation</a>
+<header class="site-header wrap">
+  <a class="brand" href="/"><img src="/squiddy-icon.png" width="36" height="36" alt=""><span>SC tweaks<span class="brand-dot">.</span></span></a>
+  <a class="support-link" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener noreferrer">Telegram Support ↗</a>
+</header>
+<main id="install" class="wrap">
+  <section class="intro" aria-labelledby="install-title">
+    <span class="eyebrow">Squiddy Installation Guide</span>
+    <h1 id="install-title">Pick your jailbreak.<br><em>Install in one tap.</em></h1>
+    <p>Choose <strong>Palera1n</strong> or <strong>Dopamine</strong> below, tap <strong>Open in Sileo</strong> (or Zebra), install Squiddy, and activate your license key.</p>
+    <p id="release-status" class="release-status" role="status">Checking the current release…</p>
+  </section>
+
+  <section class="jb-selector-card" aria-label="Choose your jailbreak">
+    <span class="jb-selector-label">Choose your jailbreak</span>
+    <div class="jb-switch" role="group" aria-label="Jailbreak edition">
+      <button id="jb-palerain" class="jb-option" type="button" data-active="false" aria-pressed="false">
+        <span class="jb-option-top">
+          <span class="jb-option-title">Palera1n</span>
+          <span class="jb-pill">A11 · iOS 16</span>
+        </span>
+        <span class="jb-option-devices">iPhone 8 · iPhone 8 Plus · iPhone X (rootless)</span>
+      </button>
+      <button id="jb-dopamine" class="jb-option" type="button" data-active="true" aria-pressed="true">
+        <span class="jb-option-top">
+          <span class="jb-option-title">Dopamine</span>
+          <span class="jb-pill">A12+ · iOS 16</span>
+        </span>
+        <span class="jb-option-devices">iPhone XS / XR / 11 / 12 / 13 / 14 (Dopamine 2)</span>
+      </button>
+    </div>
+    <p id="jb-device-hint" class="jb-active-summary">Selected: Dopamine 2 standalone edition (iPhone XS – iPhone 14 on iOS 16.0 – 16.6.1).</p>
+  </section>
+
+  <ol class="steps">
+    <li><div class="step-content">
+      <h2>Open directly in Sileo or Zebra</h2>
+      <p>Tap a button below on your jailbroken iPhone to add the official Dopamine source automatically, or copy the repo URL manually.</p>
+      <div id="repo-actions" class="repo-actions" hidden>
+        <a id="sileo-link" class="button primary" href="#">Open in Sileo <span aria-hidden="true">↗</span></a>
+        <a id="zebra-link" class="button secondary" href="#">Open in Zebra <span aria-hidden="true">↗</span></a>
+      </div>
+      <div id="repo-copy" class="repo-copy">
+        <label class="sr-only" for="repo-url">Official repository URL</label>
+        <input id="repo-url" readonly spellcheck="false" value="https://sctweaks.com/repo-dopamine/">
+        <button id="copy-repo" type="button">Copy repo URL</button>
+      </div>
+      <p id="repo-unavailable" class="small">Checking availability. You can also copy the source URL above into Sileo or Zebra.</p>
+    </div></li>
+    <li><div class="step-content">
+      <h2>Install <span id="jb-pkg-name">Squiddy (Dopamine)</span></h2>
+      <p id="jb-install-copy">Open the added source in Sileo or Zebra, tap <strong>Squiddy (Dopamine)</strong> → <strong>Get</strong> → open the queue and tap <strong>Confirm</strong>. Respring Userspace when prompted.</p>
+    </div></li>
+    <li><div class="step-content">
+      <h2>Install target apps &amp; activate your key</h2>
+      <p>Make sure <strong>Instagram</strong>, <strong>Facebook</strong>, or <strong>X</strong> is installed from the App Store first. Then open <strong>Squiddy</strong>, paste your license key, and tap <strong>Activate</strong>.</p>
+    </div></li>
+    <li><div class="step-content">
+      <h2>Set your proxy &amp; launch a container</h2>
+      <p>In the <strong>Proxy</strong> tab, add a <strong>Mobile</strong> or <strong>ISP</strong> proxy (<code>SOCKS5</code> or <code>HTTP/HTTPS</code>). Create a container on the <strong>Squiddy</strong> tab, tap <strong>+ Containers</strong> on your proxy to assign it, activate the container, and open Instagram, Facebook, or X from your Home Screen.</p>
+    </div></li>
+  </ol>
+
+  <section class="help-card" aria-label="Installation support">
+    <div><h2>Need help setting up?</h2><p>Message us on Telegram and we’ll walk you through it.</p></div>
+    <a class="button secondary" href="https://t.me/sctweaksinfo" target="_blank" rel="noopener noreferrer">Join @sctweaksinfo ↗</a>
+  </section>
+</main>
+<footer class="wrap"><span>SC tweaks · Squiddy</span><a href="/repo/first-install.html">Manual setup &amp; requirements ↗</a></footer>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+</body></html>

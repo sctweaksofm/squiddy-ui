@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Squiddy Mini Live Wall</title>
+  <link rel="icon" type="image/png" href="/squiddy-icon.png">
+  <link rel="stylesheet" href="/mini.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/squiddy-icon.png" alt="Squiddy" class="brand-icon" width="20" height="20">
+        <span class="brand-title">Squiddy</span>
+        <span id="conn-pill" class="pill warn">Connecting…</span>
+      </div>
+      <div class="top-actions" id="top-actions" hidden>
+        <div class="seg" role="tablist" aria-label="View mode">
+          <button type="button" id="tab-wall" class="seg-btn active">Wall</button>
+          <button type="button" id="tab-focus" class="seg-btn">Focus</button>
+        </div>
+        <button type="button" id="btn-prompts" class="icon-btn" title="Grok Bot &amp; Claude Prompts">Grok</button>
+        <button type="button" id="btn-popout" class="icon-btn" title="Pop out into floating window">↗</button>
+        <button type="button" id="btn-refresh" class="icon-btn" title="Refresh fleet &amp; reconnect">↻</button>
+      </div>
+    </header>
+
+    <!-- SIGN-IN / AUTO-CONNECT SCREEN -->
+    <main id="view-connect" class="connect-view" hidden>
+      <div class="connect-card">
+        <div class="connect-head">
+          <img src="/squiddy-icon.png" alt="Squiddy" width="44" height="44" class="connect-logo">
+          <div>
+            <h1>Squiddy Mini Live Wall</h1>
+            <p class="muted">Zero-install 60 FPS iPhone Wall right beside Grok Bot, Claude, or Arc Split View.</p>
+          </div>
+        </div>
+
+        <a href="/dashboard" class="btn primary full">Sign In to Squiddy Studio →</a>
+
+        <p class="muted xs-txt">Already signed in on this browser? Just click Refresh — `/mini` connects automatically with zero tokens.</p>
+
+        <button type="button" id="btn-retry-auth" class="btn full">↻ Check Studio Session</button>
+        <p id="connect-error" class="err-box" hidden></p>
+      </div>
+    </main>
+
+    <!-- MAIN CONNECTED WORKSPACE -->
+    <main id="view-main" class="main-view" hidden>
+      <section id="prompts-drawer" class="drawer" hidden>
+        <div class="drawer-head">
+          <strong>Grok Bot &amp; Claude Quick Kit</strong>
+          <button type="button" id="btn-close-prompts" class="btn ghost xs">Close</button>
+        </div>
+        <p class="muted xs-txt">Pin this page in Arc Split View or click ↗ Pop-out beside Grok Bot / Claude.</p>
+        <div class="prompt-grid">
+          <button type="button" id="copy-grok-manager" class="btn primary xs">Copy Manager Bot Prompt</button>
+          <button type="button" id="copy-grok-worker" class="btn xs">Copy Worker Bot Prompt</button>
+          <button type="button" id="copy-ig-test" class="btn xs">Copy IG Warmup Test</button>
+          <a href="/dashboard" target="_blank" rel="noopener" class="btn xs">Full Studio ↗</a>
+        </div>
+      </section>
+
+      <!-- MULTI-PHONE 60 FPS WALL -->
+      <section id="view-wall" class="wall-view">
+        <div id="wall-empty" class="empty-card" hidden>
+          <strong>No paired iPhones found</strong>
+          <p class="muted">Link an iPhone in Squiddy Studio and click ↻ Refresh.</p>
+        </div>
+        <div id="wall-grid" class="wall-grid"></div>
+      </section>
+
+      <!-- SINGLE PHONE LIVE FOCUS + INTERACTIVE CONTROL -->
+      <section id="view-focus" class="focus-view" hidden>
+        <div class="focus-head">
+          <div class="focus-title-wrap">
+            <button type="button" id="btn-back-wall" class="btn ghost xs">← Wall</button>
+            <select id="focus-phone-select" class="phone-select" aria-label="Select iPhone"></select>
+          </div>
+          <span id="focus-fps" class="fps-badge">-- fps</span>
+        </div>
+
+        <div id="focus-agent-strip" class="agent-strip" hidden>
+          <span class="agent-dot"></span>
+          <span id="focus-agent-txt">AI active</span>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="phone-bezel">
+            <canvas id="focus-canvas" class="phone-canvas" width="360" height="780"></canvas>
+            <div id="focus-overlay" class="canvas-overlay">Connecting live stream…</div>
+            <div id="tap-layer" class="tap-layer"></div>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <button type="button" id="ctrl-pause-ai" class="btn xs pause-btn" title="Pause Grok Bot / Claude and take over manually">Pause AI</button>
+          <button type="button" id="ctrl-home" class="btn xs">Home</button>
+          <button type="button" id="ctrl-switcher" class="btn xs">Apps</button>
+          <button type="button" id="ctrl-wake" class="btn xs">Wake</button>
+        </div>
+
+        <form id="type-form" class="type-row">
+          <input id="type-input" type="text" placeholder="Type on iPhone &amp; press Enter…" autocomplete="off">
+          <button type="submit" class="btn primary xs">Send</button>
+        </form>
+
+        <div class="containers-wrap" id="containers-wrap" hidden>
+          <div class="sub-label">Containers <span id="containers-meta" class="muted"></span></div>
+          <div id="containers-bar" class="chips-scroll"></div>
+        </div>
+      </section>
+
+      <!-- LIVE AI ACTIVITY LOG -->
+      <section class="audit-bar">
+        <button type="button" id="btn-toggle-audit" class="audit-toggle">
+          <span>Live AI Activity</span>
+          <span id="audit-summary" class="muted">Idle</span>
+        </button>
+        <div id="audit-list" class="audit-list" hidden></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <script src="/sqv1-player.js"></script>
+  <script src="/mini.js"></script>
+</body>
+</html>

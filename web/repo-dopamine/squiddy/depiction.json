@@ -1,0 +1,75 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.4",
+  "tintColor": "#7C5CFF",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Overview",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "Every account. Its own space.",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Native App Store isolation containers for **Instagram, Threads, Facebook, X, TikTok, Reddit & Private Browser**, each with its own virtual iPhone identity, app data, keychain, and proxy settings."
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "screenshots": [
+            {
+              "url": "https://sctweaks.com/squiddy-app-screen.png",
+              "accessibilityText": "Squiddy app: active container and virtual iPhone overview"
+            }
+          ],
+          "itemCornerRadius": 18,
+          "itemSize": "{208, 450}"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Made for your setup",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "\u2022 Choose or generate each container\u2019s identity.\n\u2022 Assign a separate proxy and rotation URL.\n\u2022 Switch containers, then open Instagram, Facebook, or X from the Home Screen.\n\n**Rootless Dopamine 2 \u00b7 iOS 16.x.** Install Instagram, Facebook, or X from the App Store first. A Squiddy license is required. Assign and test a proxy before your first account login."
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "License & support \u00b7 @sctweaksinfo",
+          "action": "https://t.me/sctweaksinfo",
+          "openExternal": true
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Installation guide",
+          "action": "https://sctweaks.com/repo/",
+          "openExternal": true
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "By",
+          "text": "SC Tweaks"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "What\u2019s new",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Squiddy 4.6 (Dopamine) \u00b7 v4.6.0-17",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Squiddy 4.6 (4.6.0-17+dopamine1) for Dopamine (arm64/arm64e, iOS 15\u201326 rootless) \u2014 Deep Instagram & Threads Session Persistence Hardening:**\n\u2022 **Background/Wake Proxy & Cookie Stability:** Retries pinning the exact loopback proxy port after iOS `SO_DEFUNCT` wake so active sessions never stall, and keeps persistent cookies & credentials on downgraded background `NSURLSession` transfers.\n\u2022 **iOS 16 `.appex` Isolation Guard:** Prevents sandboxed Instagram/Threads Notification & Share extensions from running unhooked or leaking device IP/Keychain.\n\u2022 **Keychain & AppGroup Hardening:** Fixes sync-flag transitions (`@NO \u2194 @YES`), passcode-lock error preservation (`-25308`), cross-group enumeration, nested `SecKey` sync tags, Meta `group.com.metaplatforms.family` swap coverage, mobile-owned fresh AppGroup `Library/Preferences`, unified persistent hardware profiles, and crash-safe interrupted-swap recovery.\n\u2022 **Includes all 4.6.0-16+dopamine1 improvements:** Native Apple App Attest (`DCAppAttestService` ON / `DCDevice` OFF) for X & social apps + clean fresh-install icons.\n\nRefresh Sources in Sileo, update Squiddy to **4.6.0-17+dopamine1**, then Respring once."
+        }
+      ]
+    }
+  ],
+  "title": "Squiddy (Dopamine)"
+}
